@@ -1,6 +1,6 @@
 import type { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
 import { z } from "zod";
-import { assertFile, resolveInside, runTofu, summarise, workdir } from "./tofu.js";
+import { assertApplyArgs, assertFile, resolveInside, runTofu, summarise, workdir } from "./tofu.js";
 
 type ToolResult = Promise<{ content: { type: "text"; text: string }[]; isError?: boolean }>;
 
@@ -116,6 +116,23 @@ export function registerTools(server: McpServer): void {
     {},
     async (): ToolResult => {
       const result = await runTofu(["state", "list", "-no-color"], { tool: "tofu_state_list" });
+      return result.exitCode === 0 ? ok(summarise(result)) : fail(summarise(result));
+    }
+  );
+
+  server.tool(
+    "tofu_apply",
+    "Apply a previously generated plan file. Requires confirm=\"APPLY\" and never accepts -auto-approve.",
+    {
+      planFile: z.string().describe("Plan file created by tofu_plan, relative to the working directory"),
+      confirm: z.literal("APPLY").describe('Type APPLY to confirm that this plan is the one you reviewed'),
+    },
+    async ({ planFile }): ToolResult => {
+      const path = resolveInside(workdir(), planFile);
+      await assertFile(path, "Plan file");
+      const args = ["apply", "-input=false", "-no-color", path];
+      assertApplyArgs(args);
+      const result = await runTofu(args, { tool: "tofu_apply", note: "plan applied" });
       return result.exitCode === 0 ? ok(summarise(result)) : fail(summarise(result));
     }
   );
