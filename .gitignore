@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.opentofu-mcp-audit.log
+*.tfplan
+*.tfstate
+*.tfstate.*
+.env
+.DS_Store

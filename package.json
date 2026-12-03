@@ -1,0 +1,40 @@
+{
+  "name": "opentofu-mcp",
+  "version": "0.1.0",
+  "description": "MCP server that exposes OpenTofu to Cursor with a safety-first workflow: plan, inspect, then apply an approved plan.",
+  "type": "module",
+  "bin": {
+    "opentofu-mcp": "dist/index.js"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/index.js",
+    "dev": "tsc -w",
+    "clean": "rm -rf dist"
+  },
+  "keywords": [
+    "mcp",
+    "opentofu",
+    "terraform",
+    "cursor",
+    "infrastructure-as-code"
+  ],
+  "author": "aleraze",
+  "license": "MIT",
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.17.0",
+    "zod": "^3.23.8"
+  },
+  "devDependencies": {
+    "@types/node": "^22.7.5",
+    "typescript": "^5.6.3"
+  }
+}
