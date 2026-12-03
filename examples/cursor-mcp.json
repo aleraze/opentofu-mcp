@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "opentofu": {
+      "command": "node",
+      "args": ["/absolute/path/to/opentofu-mcp/dist/index.js"],
+      "env": {
+        "TOFU_WORKDIR": "/absolute/path/to/your/infrastructure",
+        "TOFU_BIN": "tofu",
+        "TOFU_MCP_TIMEOUT_MS": "300000"
+      }
+    }
+  }
+}
